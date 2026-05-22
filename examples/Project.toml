@@ -19,4 +19,4 @@ Zygote = "e88e6eb3-aa80-5325-afca-941959d7151f"
 [sources]
 OptimKit = {rev = "lb/hack_backtracking", url = "https://github.com/leburgel/OptimKit.jl"}
 PEPSGauging = {path = ".."}
-PEPSKit = {rev = "master", url = "https://github.com/QuantumKitHub/PEPSKit.jl"}
+PEPSKit = {rev = "4c5f0780dee45776de245f12fed0b68051b41ef1", url = "https://github.com/QuantumKitHub/PEPSKit.jl"}
