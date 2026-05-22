@@ -18,6 +18,7 @@ using PEPSKit: NORTH, EAST, SOUTH, WEST
 using PEPSKit: NORTHWEST, NORTHEAST, SOUTHEAST, SOUTHWEST
 using PEPSKit: _next, _prev, eachcoordinate
 using PEPSKit: sdiag_pow
+using PEPSKit: twistdual
 
 # overloads
 import PEPSKit: _rrule, update!

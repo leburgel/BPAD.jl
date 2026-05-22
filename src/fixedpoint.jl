@@ -25,12 +25,17 @@ function generate_mcf_fixedpoint(statefp::InfinitePEPS)
             Ab´ = state´[_prev(r, end), c]
             Ar´ = state´[r, _next(c, end)]
 
-            # get reduced density matrices
-            @tensor ρN[-1; -2] := A´[1; -2 2 3 4] * conj(A´[1; -1 2 3 4])
-            @tensor ρS[-1; -2] := Ab´[1; 2 3 -1 4] * conj(Ab´[1; 2 3 -2 4])
+            # add twists to evaluate proper norm
+            A´t = twistdual(A´, 2:5)
+            Ab´t = twistdual(Ab´, 2:5)
+            Ar´t = twistdual(Ar´, 2:5)
 
-            @tensor ρE[-1; -2] := A´[1; 2 -2 3 4] * conj(A´[1; 2 -1 3 4])
-            @tensor ρW[-1; -2] := Ar´[1; 2 3 4 -1] * conj(Ar´[1; 2 3 4 -2])
+            # get reduced density matrices
+            @tensor ρN[-1; -2] := A´[1; -2 2 3 4] * conj(A´t[1; -1 2 3 4])
+            @tensor ρS[-1; -2] := Ab´[1; 2 3 -1 4] * conj(Ab´t[1; 2 3 -2 4])
+
+            @tensor ρE[-1; -2] := A´[1; 2 -2 3 4] * conj(A´t[1; 2 -1 3 4])
+            @tensor ρW[-1; -2] := Ar´[1; 2 3 4 -1] * conj(Ar´t[1; 2 3 4 -2])
 
             # the reduced density matrix conditions
             fp1 = ρN - ρS
